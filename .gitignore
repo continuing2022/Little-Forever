@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.npm-cache/
+.DS_Store
+
+# 原始背景音乐源文件；站点实际使用 public/audio/our-song.m4a
+背景音乐.mp4

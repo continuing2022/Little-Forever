@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#130f1d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/images/portrait.svg" as="image" type="image/svg+xml" />
+    <title>Little Forever — for 小月亮</title>
+    <meta
+      name="description"
+      content="A little forever made of stardust, late-night talks and one very loved girl."
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#story">Skip to content</a>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="app"></div>
+    <noscript>
+      <p style="padding: 40px; text-align: center">
+        这个网站需要开启 JavaScript 才能展开星星和故事 ✦
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
