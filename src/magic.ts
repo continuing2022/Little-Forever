@@ -557,6 +557,8 @@ export const initScrollMagic = () => {
   const ribbon = wand.querySelector<SVGPathElement>(".magic-wand__ribbon");
   const shine = wand.querySelector<SVGPathElement>(".magic-wand__shine");
   const trailPath = wand.querySelector<SVGPathElement>(".magic-wand__trail");
+  const fold = wand.querySelector<SVGPathElement>(".magic-wand__fold");
+  const foldEdge = wand.querySelector<SVGPathElement>(".magic-wand__fold-edge");
   const stars = Array.from(wand.querySelectorAll<HTMLElement>(".wand-star"));
   const svg = wand.querySelector<SVGSVGElement>(".magic-wand__svg");
   const dotGroup = wand.querySelector<SVGGElement>(".wand-dots");
@@ -597,98 +599,58 @@ export const initScrollMagic = () => {
     }
   }
 
-  const dots = Array.from(wand.querySelectorAll<SVGCircleElement>(".wand-dot"));
-  const trailStars = Array.from(wand.querySelectorAll<SVGUseElement>(".wand-trail-star"));
+  const hasReducedMotion = reducedMotion();
+  const ribbonLen = ribbon ? ribbon.getTotalLength() : 0;
+  const shineLen = shine ? shine.getTotalLength() : 0;
 
-  if (ribbon) {
-    const len = ribbon.getTotalLength();
-    const drawn = len;
-    gsap.set(ribbon, { strokeDasharray: `${drawn} ${len}`, strokeDashoffset: drawn });
-    gsap.to(ribbon, {
-      strokeDashoffset: 0,
-      ease: "none",
-      scrollTrigger: { trigger: wand, start: "top 92%", end: "bottom 45%", scrub: 1 },
-    });
-  }
-  if (shine) {
-    const len = shine.getTotalLength();
-    const drawn = len;
-    gsap.set(shine, { strokeDasharray: `${drawn} ${len}`, strokeDashoffset: drawn });
-    gsap.to(shine, {
-      strokeDashoffset: 0,
-      ease: "none",
-      scrollTrigger: { trigger: wand, start: "top 88%", end: "bottom 40%", scrub: 1 },
-    });
-  }
+  const apply = (progress: number) => {
+    const p = Math.max(0, Math.min(1, progress));
 
-  if (stars.length) {
-    if (reducedMotion()) {
-      gsap.set(stars, { opacity: 1, scale: 1 });
-    } else {
-      gsap.fromTo(
-        stars,
-        { opacity: 0, scale: 0.3, rotate: -35 },
-        {
-          opacity: 1,
-          scale: 1,
-          rotate: 0,
-          duration: 1.1,
-          stagger: 0.13,
-          ease: "back.out(1.7)",
-          scrollTrigger: { trigger: wand, start: "top 64%", toggleActions: "play none none reverse" },
-        }
-      );
+    if (ribbon && ribbonLen) {
+      ribbon.style.strokeDasharray = `${ribbonLen} ${ribbonLen}`;
+      ribbon.style.strokeDashoffset = `${ribbonLen * (1 - p)}`;
     }
-  }
-
-  if (trailStars.length) {
-    gsap.fromTo(
-      trailStars,
-      { opacity: 0, scale: 0.2 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.65,
-        stagger: 0.018,
-        ease: "power2.out",
-        scrollTrigger: { trigger: wand, start: "top 58%", toggleActions: "play none none reverse" },
-      }
-    );
-    if (!reducedMotion()) {
-      gsap.to(trailStars, {
-        rotate: 45,
-        yPercent: -8,
-        ease: "none",
-        scrollTrigger: { trigger: wand, start: "top bottom", end: "bottom top", scrub: 1.6 },
-      });
+    if (shine && shineLen) {
+      shine.style.strokeDasharray = `${shineLen} ${shineLen}`;
+      shine.style.strokeDashoffset = `${shineLen * (1 - p)}`;
     }
-  }
 
-  dots.forEach((dot, i) => {
-    gsap.fromTo(
-      dot,
-      { opacity: 0, scale: 0.2 },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 0.6,
-        delay: i * 0.025,
-        ease: "power2.out",
-        scrollTrigger: { trigger: wand, start: "top 82%", toggleActions: "play none none reverse" },
+    const foldIn = Math.max(0, Math.min(1, (p - 0.76) / 0.24));
+    if (fold && foldEdge) {
+      if (hasReducedMotion) {
+        fold.style.opacity = "1";
+        foldEdge.style.opacity = "1";
+      } else {
+        fold.style.opacity = (foldIn * 0.78).toFixed(3);
+        foldEdge.style.opacity = foldIn.toFixed(3);
       }
-    );
-  });
+    }
 
-  if (svg && !reducedMotion()) {
-    gsap.fromTo(
-      svg,
-      { xPercent: -3, yPercent: -3 },
-      {
-        xPercent: 3,
-        yPercent: 4,
-        ease: "none",
-        scrollTrigger: { trigger: wand, start: "top bottom", end: "bottom top", scrub: 1.4 },
-      }
-    );
+    const starAt = [0.18, 0.78, 0.5];
+    stars.forEach((star, i) => {
+      star.classList.toggle("is-on", hasReducedMotion || p > (starAt[i] ?? 0.5));
+    });
+    wand.classList.toggle("is-dots-on", hasReducedMotion || p > 0.9);
+    wand.classList.toggle("is-trail-on", hasReducedMotion || p > 0.88);
+    wand.classList.toggle("is-magic-drawn", p > 0.12);
+    if (svg && !hasReducedMotion) {
+      svg.style.transform = `translate3d(${((p - 0.5) * 5).toFixed(2)}%, ${((p - 0.5) * 7).toFixed(2)}%, 0)`;
+    }
+  };
+
+  if (hasReducedMotion) {
+    apply(1);
+  } else if (!wand.dataset.magicBound) {
+    wand.dataset.magicBound = "true";
+    const update = () => {
+      const rect = wand.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const denom = rect.height + vh * 0.22;
+      apply((vh * 0.92 - rect.top) / denom);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    (window as unknown as { __wandApply?: (p: number) => void }).__wandApply = apply;
+    update();
   }
 };

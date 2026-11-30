@@ -81,6 +81,9 @@ export const magicWandTemplate = () => {
   const d =
     "M-120 400C180 180 420 160 640 300C800 410 900 420 1000 330C1080 255 1120 150 1200 170C1280 190 1310 300 1260 380C1215 450 1130 440 1100 380";
   const trail = "M980 260C1060 300 1140 350 1200 420C1250 480 1300 530 1430 565";
+  const fold =
+    "M1198 166C1306 190 1340 315 1284 398C1244 458 1164 464 1112 420C1174 402 1220 352 1232 292C1244 236 1224 190 1198 166Z";
+  const foldEdge = "M1198 166C1306 190 1340 315 1284 398";
   return `
 <section class="magic-wand" id="magic-wand" data-magic-wand aria-hidden="true">
   <div class="magic-wand__stage">
@@ -95,6 +98,11 @@ export const magicWandTemplate = () => {
           <stop offset=".9" stop-color="#b6a4ff"/>
           <stop offset="1" stop-color="#8f7bff" stop-opacity=".05"/>
         </linearGradient>
+        <linearGradient id="wand-fold-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b55c9"/>
+          <stop offset=".55" stop-color="#a68ff0"/>
+          <stop offset="1" stop-color="#e8ddff"/>
+        </linearGradient>
         <linearGradient id="wand-shine-grad" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stop-color="#fff" stop-opacity="0"/>
           <stop offset=".32" stop-color="#fff" stop-opacity=".8"/>
@@ -108,6 +116,8 @@ export const magicWandTemplate = () => {
       <path class="magic-wand__halo" d="${d}"/>
       <path class="magic-wand__ribbon" d="${d}"/>
       <path class="magic-wand__shine" d="${d}"/>
+      <path class="magic-wand__fold" d="${fold}"/>
+      <path class="magic-wand__fold-edge" d="${foldEdge}"/>
       <path class="magic-wand__trail" d="${trail}"/>
       <g class="wand-dots"></g>
       <g class="wand-trail-stars"></g>

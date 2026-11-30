@@ -288,6 +288,20 @@
   opacity: 0.9;
 }
 
+.magic-wand__fold {
+  fill: url(#wand-fold-grad);
+  opacity: 0;
+}
+
+.magic-wand__fold-edge {
+  fill: none;
+  stroke: #f4efff;
+  stroke-opacity: 0.55;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
 .magic-wand__trail {
   fill: none;
   stroke: none;
@@ -332,18 +346,42 @@
   transform: rotate(24deg);
 }
 
+.magic-wand .wand-star,
+.magic-wand .wand-dot,
+.magic-wand .wand-trail-star {
+  opacity: 0;
+  transition: opacity 0.75s ease;
+}
+
+.magic-wand .wand-star.is-on {
+  opacity: 1;
+}
+
+.magic-wand.is-dots-on .wand-dot {
+  opacity: 1;
+}
+
+.magic-wand.is-trail-on .wand-trail-star {
+  opacity: 1;
+}
+
 .magic-wand__label {
   position: absolute;
-  left: 33%;
-  bottom: 7%;
+  left: 50%;
+  bottom: 20px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 255, 0.14);
+  background: rgba(13, 9, 22, 0.52);
+  backdrop-filter: blur(8px);
   font-size: 8px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--ink);
   white-space: nowrap;
   text-shadow: 0 1px 18px var(--bg);
 }
