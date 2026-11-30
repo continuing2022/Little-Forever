@@ -272,69 +272,6 @@ export const initTilt = () => {
   });
 };
 
-/* ── Magic burst ───────────────────────────────────────────── */
-
-export const initMagic = (onBurst?: () => void) => {
-  const button = document.querySelector<HTMLElement>("[data-magic]");
-  if (!button) return;
-
-  const burst = () => {
-    onBurst?.();
-    document.body.classList.add("is-magic");
-    window.setTimeout(() => document.body.classList.remove("is-magic"), 2200);
-
-    const rect = button.getBoundingClientRect();
-    const layer = document.createElement("div");
-    layer.className = "magic-layer";
-    layer.setAttribute("aria-hidden", "true");
-    document.body.appendChild(layer);
-
-    const count = reducedMotion() ? 8 : 28;
-    const colors = ["#f6efc9", "#c2e9d8", "#f1c0d9", "#cec4ff", "#fff8e7"];
-
-    for (let i = 0; i < count; i += 1) {
-      const star = document.createElement("span");
-      star.className = "magic-star";
-      star.textContent = i % 4 === 0 ? "✦" : "✧";
-      star.style.color = colors[i % colors.length];
-      star.style.fontSize = `${8 + Math.random() * 20}px`;
-      layer.appendChild(star);
-
-      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
-      const distance = 70 + Math.random() * 260;
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-
-      gsap.set(star, { x, y, scale: 0.2, opacity: 1, rotation: Math.random() * 180 });
-      gsap.to(star, {
-        x: x + Math.cos(angle) * distance,
-        y: y + Math.sin(angle) * distance * 0.75 - 40,
-        rotation: `+=${90 + Math.random() * 240}`,
-        scale: 0.5 + Math.random() * 1.2,
-        opacity: 0,
-        duration: 1.2 + Math.random() * 0.9,
-        delay: Math.random() * 0.18,
-        ease: "power2.out",
-      });
-    }
-
-    const ring = document.createElement("span");
-    ring.className = "magic-ring";
-    ring.style.left = `${rect.left + rect.width / 2}px`;
-    ring.style.top = `${rect.top + rect.height / 2}px`;
-    layer.appendChild(ring);
-    gsap.fromTo(
-      ring,
-      { scale: 0.1, opacity: 0.9 },
-      { scale: 5.5, opacity: 0, duration: 1.4, ease: "power2.out" }
-    );
-
-    window.setTimeout(() => layer.remove(), 2600);
-  };
-
-  button.addEventListener("click", burst);
-};
-
 /* ── Timeline hover preview ────────────────────────────────── */
 
 export const initTimelinePreview = () => {

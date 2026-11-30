@@ -19,7 +19,6 @@ import type { SoundState } from "./audio";
 import { initStory, initMoments, refreshScroll } from "./animations";
 import {
   initCursor,
-  initMagic,
   initMagnetic,
   initParallax,
   initReveals,
@@ -27,6 +26,7 @@ import {
   initTimelinePreview,
   initTilt,
 } from "./effects";
+import { initCursorTrail, initMagic, initScrollMagic } from "./magic";
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -591,6 +591,7 @@ document.addEventListener("pointerdown", (event) => {
 /* ── Micro-interactions ────────────────────────────────────── */
 
 initCursor();
+initCursorTrail();
 initMagnetic();
 initTilt();
 initMagic(() => {
@@ -598,6 +599,7 @@ initMagic(() => {
   showToast(ui.magic, 3200);
 });
 initTimelinePreview();
+initScrollMagic();
 initParallax();
 initReveals();
 
@@ -615,6 +617,22 @@ if (import.meta.env.DEV) {
   const qs = new URLSearchParams(location.search);
   const target = Number(qs.get("scroll") || 0);
   const section = qs.get("section");
+  if (qs.get("magic") === "hold") {
+    window.setTimeout(() => document.querySelector<HTMLElement>("[data-magic]")?.click(), 1000);
+  }
+  if (qs.get("trail") === "1") {
+    let step = 0;
+    window.setInterval(() => {
+      const t = (step += 0.22);
+      const x = innerWidth * 0.42 + Math.cos(t) * innerWidth * 0.18 + Math.sin(t * 2) * 46;
+      const y = innerHeight * 0.5 + Math.sin(t) * innerHeight * 0.16;
+      for (let k = 0; k < 2; k += 1) {
+        window.dispatchEvent(
+          new PointerEvent("pointermove", { clientX: x + k * 2, clientY: y, bubbles: true, pointerType: "mouse" })
+        );
+      }
+    }, 30);
+  }
   if (target > 0) {
     window.setTimeout(() => lenis.scrollTo(target, { immediate: true, force: true }), 1600);
   }

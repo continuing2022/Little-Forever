@@ -16,6 +16,7 @@ import {
   sound,
   ui,
 } from "./content";
+import { glassStarMarkup } from "./magic";
 
 /* ── little helpers ─────────────────────────────────────────── */
 
@@ -48,6 +49,76 @@ const bulb = () =>
 
 const starLine = (count = 3) =>
   Array.from({ length: count }, () => star("mini-star")).join("");
+
+/* ── magic scenery ─────────────────────────────────────────── */
+
+const scrollStarTrail = () => {
+  let seed = 13;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const palette = ["mint", "rose", "lav", "cream"];
+  return Array.from({ length: 16 }, (_, i) => {
+    const x = 4 + i * 5.7 + rnd() * 2.4;
+    const y = 6 + i * 4.4 + Math.sin(i * 0.62) * 24 + rnd() * 4;
+    return `<i class="scroll-star__spark scroll-star__spark--${palette[i % palette.length]}" style="--x:${x.toFixed(
+      1
+    )}%;--y:${y.toFixed(1)}%;--d:${(i * 0.11).toFixed(2)}s">${star(
+      "scroll-star__spark-svg"
+    )}</i>`;
+  }).join("");
+};
+
+const scrollStarTemplate = (variant = "letter", tone: "lav" | "mint" | "rose" = "lav") => `
+<div class="scroll-star scroll-star--${variant}" data-scroll-star aria-hidden="true">
+  <span class="scroll-star__ring"></span>
+  <span class="scroll-star__art">${glassStarMarkup("scroll-star__glass", tone)}</span>
+  <span class="scroll-star__trail">${scrollStarTrail()}</span>
+</div>`;
+
+export const magicWandTemplate = () => {
+  const d =
+    "M-120 400C180 180 420 160 640 300C800 410 900 420 1000 330C1080 255 1120 150 1200 170C1280 190 1310 300 1260 380C1215 450 1130 440 1100 380";
+  const trail = "M980 260C1060 300 1140 350 1200 420C1250 480 1300 530 1430 565";
+  return `
+<section class="magic-wand" id="magic-wand" data-magic-wand aria-hidden="true">
+  <div class="magic-wand__stage">
+    <svg class="magic-wand__svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wand-ribbon-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8f7bff" stop-opacity=".06"/>
+          <stop offset=".18" stop-color="#b6a4ff"/>
+          <stop offset=".38" stop-color="#efe8ff"/>
+          <stop offset=".58" stop-color="#f8f4ff"/>
+          <stop offset=".76" stop-color="#c2e9d8"/>
+          <stop offset=".9" stop-color="#b6a4ff"/>
+          <stop offset="1" stop-color="#8f7bff" stop-opacity=".05"/>
+        </linearGradient>
+        <linearGradient id="wand-shine-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".32" stop-color="#fff" stop-opacity=".8"/>
+          <stop offset=".62" stop-color="#fff" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <symbol id="wand-spark" viewBox="-10 -10 20 20">
+          <path d="M0-10C1.1-3.6 3.6-1.1 10 0C3.6 1.1 1.1 3.6 0 10C-1.1 3.6-3.6 1.1-10 0C-3.6-1.1-1.1-3.6 0-10Z"/>
+        </symbol>
+      </defs>
+      <path class="magic-wand__halo" d="${d}"/>
+      <path class="magic-wand__ribbon" d="${d}"/>
+      <path class="magic-wand__shine" d="${d}"/>
+      <path class="magic-wand__trail" d="${trail}"/>
+      <g class="wand-dots"></g>
+      <g class="wand-trail-stars"></g>
+    </svg>
+    <span class="wand-star wand-star--1">${glassStarMarkup("", "lav")}</span>
+    <span class="wand-star wand-star--2">${glassStarMarkup("", "mint")}</span>
+    <span class="wand-star wand-star--3">${glassStarMarkup("", "rose")}</span>
+    <p class="magic-wand__label"><span class="dot"></span><span>Scroll to draw a little magic</span><i></i></p>
+  </div>
+</section>`;
+};
 
 /* ── intro ──────────────────────────────────────────────────── */
 
@@ -511,6 +582,7 @@ export const notesTemplate = () => `
 
 export const letterTemplate = () => `
 <section class="letter-cta" id="letter">
+  ${scrollStarTemplate("letter", "lav")}
   <div class="letter-cta__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="letter-cta__orbits" aria-hidden="true">
     <span></span><span></span><span></span>
@@ -707,6 +779,7 @@ ${headerTemplate()}
 <main id="main">
   ${storyTemplate()}
   ${manifestoTemplate()}
+  ${magicWandTemplate()}
   ${momentsTemplate()}
   ${milestonesTemplate()}
   ${aboutTemplate()}

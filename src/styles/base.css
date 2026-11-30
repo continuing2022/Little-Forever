@@ -744,32 +744,6 @@ html.motion-paused .timeline__star {
   animation-play-state: paused !important;
 }
 
-/* ── magic burst ───────────────────────────────────────────── */
-.magic-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 9400;
-  pointer-events: none;
-  overflow: hidden;
-}
-.magic-star {
-  position: absolute;
-  left: 0;
-  top: 0;
-  line-height: 1;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 0 8px rgba(255, 246, 210, 0.55));
-}
-.magic-ring {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  margin-left: -60px;
-  margin-top: -60px;
-  border: 1px solid rgba(246, 239, 201, 0.75);
-  border-radius: 50%;
-  box-shadow: 0 0 40px rgba(246, 239, 201, 0.25), inset 0 0 30px rgba(194, 233, 216, 0.2);
-}
 body.is-magic .portrait__glow {
   opacity: 1;
   filter: blur(10px) saturate(1.4);

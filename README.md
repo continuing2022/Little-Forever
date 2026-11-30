@@ -68,6 +68,10 @@ npm run preview   # 预览 dist
 
 - 星空开场：加载进度、跳过、点击 / 滚动 / 回车进入
 - 首屏视差、漂浮星星、轨道环、鼠标跟随
+- 鼠标移动的星屑拖尾（Canvas 粒子）
+- 点击 “Release the magic”：全屏星门 / 粒子星盘 / 玻璃星 / 缎带 / 紫色光球
+- 滚动到宣言区后的玻璃星光带（缎带随滚动绘出、星尘与玻璃星依次点亮）
+- 信件区左侧的玻璃星 + 彩色星尘拖尾，随滚动轻微漂浮
 - 三段故事滚动钉住（ScrollTrigger scrub），人像左移放大、背景换色
 - 瞬间横向滚动（桌面钉住横向 + 移动端原生滑动），计数与进度条同步
 - 时间线悬停预览图
@@ -95,9 +99,10 @@ src/
   templates.ts    页面结构
   main.ts         入口、交互、弹窗、声音 UI
   animations.ts   GSAP 滚动编排（故事钉住、横向画廊）
-  effects.ts      星空、光标、磁吸、粒子、视差、浮现
+  effects.ts      星空、光标、磁吸、视差、浮现
+  magic.ts        星屑拖尾、Release the magic 星门、滚动玻璃星 / 缎带
   audio.ts        背景音乐与音效
-  styles/         设计系统与响应式
+  styles/         设计系统与响应式（magic.css 为魔法效果样式）
 public/
   images/         插画与照片
   audio/          背景音乐
